@@ -541,6 +541,11 @@ class PreviewPlatformDispatcher implements ui.PlatformDispatcher {
   @override
   String get defaultRouteName => host.defaultRouteName;
 
+  // Added to ui.PlatformDispatcher in Flutter 3.50; engine-side cache reset,
+  // not part of the simulated surface, so it passes straight through.
+  @override
+  void resetInternalState() => host.resetInternalState();
+
   @override
   String toString() => 'PreviewPlatformDispatcher(host: $host)';
 }
